@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>노드 메모장</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            padding:50px;
+            background: #f4f4f4;
+            }
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        input[type="text"] {
+            width: 80%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        button {
+            padding: 10px 15px;
+            border: none;
+            background: #28a745;
+            color: #fff;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+        li {
+            background-color: #fff8e1;
+            padding: 10px;
+            margin-bottom: 5px;
+            border-left: 5px solid #ffc107;
+            display: flex;
+            justify-content: space-between;
+        }
+        .del-btn {
+            background: #dc3545;
+            font-size: 12px;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>나만의 메모장</h2>
+        <form action="/memos" method="POST">
+            <input type="text" name="content" placeholder="메모를 입력하세요" required>
+            <button type="submit">저장</button>
+        </form>
+        <ul>
+            <% memos.forEach(memo => { %>
+            <li>
+                <span><%= memo.content %></span>
+                <form action="/memos/delete/<%= memo._id %>" method="POST" style="display: inline;">
+                    <button type="submit" class="del-btn">삭제</button>
+                </form>
+            </li>
+
+            <% }) %>
+        </ul>
+    </div>
+</body>
+</html>
